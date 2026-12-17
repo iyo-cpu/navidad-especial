@@ -1,111 +1,499 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10172b">
-  <title>El universo Watajai · Navidad 2026</title>
+  <title>Un pequeño caos · Navidad 2026</title>
   <style>
-    :root{--night:#10172b;--panel:#17233d;--gold:#e8c982;--cream:#f7f1e5;--muted:#bdc6d8;--pink:#efb8c8}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;background:var(--night);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 10% 20%,#fff 99%,transparent),radial-gradient(2px 2px at 75% 30%,#e8c982 99%,transparent),radial-gradient(1px 1px at 40% 75%,#fff 99%,transparent),radial-gradient(1px 1px at 90% 85%,#fff 99%,transparent);background-size:190px 190px,270px 270px,230px 230px,310px 310px}
-    .snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.flake{position:absolute;top:-20px;color:#fff;opacity:.75;animation:fall linear infinite}
-    @keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.1}}
-    header{min-height:100vh;display:grid;place-items:center;text-align:center;padding:32px 20px;position:relative}
-    .hero{max-width:850px;position:relative;z-index:1}
-    .eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
-    h1{font-size:clamp(3.2rem,10vw,7.6rem);line-height:.88;margin:25px 0 20px;letter-spacing:-.06em}
-    h1 span{display:block;color:var(--gold);font-style:italic;font-weight:400}
-    .lead{max-width:560px;margin:0 auto;color:var(--muted);font:16px/1.7 Arial,sans-serif}
-    .orb{width:min(68vw,330px);aspect-ratio:1;border-radius:50%;margin:36px auto 28px;background:radial-gradient(circle at 35% 30%,#fff5d5 0 1%,#e8c982 2%,#9a744b 7%,#26395c 28%,#111a30 62%,transparent 70%);box-shadow:0 0 70px #e8c98230, inset -25px -20px 55px #050a17;position:relative}
-    .orb:after{content:"✦";position:absolute;right:4%;top:12%;color:var(--gold);font-size:35px;text-shadow:0 0 20px var(--gold)}
-    .button{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid #e8c98299;border-radius:999px;background:#e8c982;color:#172033;text-decoration:none;font: bold 13px Arial,sans-serif;cursor:pointer;transition:.2s}
-    .button:hover{transform:translateY(-3px);box-shadow:0 10px 30px #e8c98230}
-    nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;background:#10172be8;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12}
-    nav a{color:var(--muted);text-decoration:none;font:12px Arial,sans-serif;padding:9px 12px;border-radius:30px}nav a:hover{color:var(--gold);background:#ffffff0b}
-    section{max-width:1050px;margin:auto;padding:90px 22px;position:relative}
-    .section-tag{color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-    h2{font-size:clamp(2.2rem,6vw,4rem);font-weight:400;margin:12px 0}
-    .intro{color:var(--muted);font:15px/1.7 Arial,sans-serif;max-width:620px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
-    .card{background:linear-gradient(145deg,#1d2b49,#141e34);border:1px solid #ffffff14;border-radius:18px;padding:22px;min-height:190px;position:relative;overflow:hidden}
-    .card:after{content:"✧";position:absolute;right:17px;top:10px;color:#e8c98266;font-size:30px}
-    .emoji{font-size:27px}.card h3{font-size:21px;font-weight:400;margin:15px 0 8px}.card p{font:13px/1.6 Arial,sans-serif;color:var(--muted);margin:0}
-    .note{background:#f1e7d4;color:#25304a;border-radius:5px;padding:24px;transform:rotate(-1deg);box-shadow:0 15px 35px #0005;font:15px/1.7 Arial,sans-serif}
-    .note strong{font-family:Georgia,serif;font-size:22px;font-weight:400}
-    .memories{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-    .memory{border:1px dashed #e8c98270;border-radius:16px;padding:22px;background:#ffffff06}
-    .memory small{color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.15em}
-    .memory h3{font-weight:400;font-size:22px;margin:10px 0}
-    .memory p{font:13px/1.6 Arial,sans-serif;color:var(--muted)}
-    .locked{filter:saturate(.6);opacity:.75}
-    .reveal{display:none;margin-top:14px;padding:13px;border-radius:10px;background:#0d1527;color:var(--cream);font:13px/1.6 Arial,sans-serif}
-    .reveal.show{display:block;animation:pop .35s ease}
-    @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-    .gift{cursor:pointer;transition:.2s}.gift:hover{transform:translateY(-4px);border-color:#e8c98288}
-    .gift button{margin-top:16px;background:transparent;border:1px solid #e8c98288;color:var(--gold);padding:9px 13px;border-radius:30px;cursor:pointer}
-    footer{text-align:center;padding:70px 20px 90px;background:linear-gradient(transparent,#0b1120)}
-    footer h2{color:var(--gold)}footer p{font:13px/1.7 Arial,sans-serif;color:var(--muted)}
-    .tiny{font:10px Arial,sans-serif;color:#8490a8;letter-spacing:.1em}
-    @media(max-width:700px){.grid{grid-template-columns:1fr}.memories{grid-template-columns:1fr}section{padding:68px 20px}nav{gap:0}nav a{font-size:11px;padding:9px 8px}}
+    :root {
+      --night:#10172b;
+      --panel:#17233d;
+      --gold:#e8c982;
+      --cream:#f7f1e5;
+      --muted:#bdc6d8;
+      --pink:#efb8c8;
+    }
+
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      margin:0;
+      background:var(--night);
+      color:var(--cream);
+      font-family:Georgia,'Times New Roman',serif;
+      overflow-x:hidden;
+    }
+
+    body:before {
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.5;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%,#fff 99%,transparent),
+        radial-gradient(2px 2px at 75% 30%,#e8c982 99%,transparent),
+        radial-gradient(1px 1px at 40% 75%,#fff 99%,transparent),
+        radial-gradient(1px 1px at 90% 85%,#fff 99%,transparent);
+      background-size:190px 190px,270px 270px,230px 230px,310px 310px;
+    }
+
+    .snow {
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:5;
+      overflow:hidden;
+    }
+
+    .flake {
+      position:absolute;
+      top:-20px;
+      color:#fff;
+      opacity:.75;
+      animation:fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform:translateY(110vh) translateX(35px); opacity:.1; }
+    }
+
+    header {
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:32px 20px;
+      position:relative;
+    }
+
+    .hero {
+      max-width:850px;
+      position:relative;
+      z-index:1;
+    }
+
+    .eyebrow {
+      letter-spacing:.28em;
+      text-transform:uppercase;
+      color:var(--gold);
+      font:11px Arial,sans-serif;
+    }
+
+    h1 {
+      font-size:clamp(3.2rem,10vw,7.6rem);
+      line-height:.88;
+      margin:25px 0 20px;
+      letter-spacing:-.06em;
+    }
+
+    h1 span {
+      display:block;
+      color:var(--gold);
+      font-style:italic;
+      font-weight:400;
+    }
+
+    .lead {
+      max-width:560px;
+      margin:0 auto;
+      color:var(--muted);
+      font:16px/1.7 Arial,sans-serif;
+    }
+
+    .orb {
+      width:min(68vw,330px);
+      aspect-ratio:1;
+      border-radius:50%;
+      margin:36px auto 28px;
+      background:radial-gradient(circle at 35% 30%,#fff5d5 0 1%,#e8c982 2%,#9a744b 7%,#26395c 28%,#111a30 62%,transparent 70%);
+      box-shadow:0 0 70px #e8c98230,inset -25px -20px 55px #050a17;
+      position:relative;
+    }
+
+    .orb:after {
+      content:"✦";
+      position:absolute;
+      right:4%;
+      top:12%;
+      color:var(--gold);
+      font-size:35px;
+      text-shadow:0 0 20px var(--gold);
+    }
+
+    .button {
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:14px 22px;
+      border:1px solid #e8c98299;
+      border-radius:999px;
+      background:#e8c982;
+      color:#172033;
+      text-decoration:none;
+      font:bold 13px Arial,sans-serif;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .button:hover {
+      transform:translateY(-3px);
+      box-shadow:0 10px 30px #e8c98230;
+    }
+
+    nav {
+      position:sticky;
+      top:0;
+      z-index:10;
+      display:flex;
+      justify-content:center;
+      gap:8px;
+      flex-wrap:wrap;
+      padding:12px;
+      background:#10172be8;
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid #ffffff12;
+    }
+
+    nav a {
+      color:var(--muted);
+      text-decoration:none;
+      font:12px Arial,sans-serif;
+      padding:9px 12px;
+      border-radius:30px;
+    }
+
+    nav a:hover {
+      color:var(--gold);
+      background:#ffffff0b;
+    }
+
+    section {
+      max-width:1050px;
+      margin:auto;
+      padding:90px 22px;
+      position:relative;
+    }
+
+    .section-tag {
+      color:var(--gold);
+      font:11px Arial,sans-serif;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+    }
+
+    h2 {
+      font-size:clamp(2.2rem,6vw,4rem);
+      font-weight:400;
+      margin:12px 0;
+    }
+
+    .intro {
+      color:var(--muted);
+      font:15px/1.7 Arial,sans-serif;
+      max-width:620px;
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:15px;
+      margin-top:30px;
+    }
+
+    .card {
+      background:linear-gradient(145deg,#1d2b49,#141e34);
+      border:1px solid #ffffff14;
+      border-radius:18px;
+      padding:22px;
+      min-height:190px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card:after {
+      content:"✧";
+      position:absolute;
+      right:17px;
+      top:10px;
+      color:#e8c98266;
+      font-size:30px;
+    }
+
+    .emoji { font-size:27px; }
+
+    .card h3 {
+      font-size:21px;
+      font-weight:400;
+      margin:15px 0 8px;
+    }
+
+    .card p {
+      font:13px/1.6 Arial,sans-serif;
+      color:var(--muted);
+      margin:0;
+    }
+
+    .memories {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      margin-top:30px;
+    }
+
+    .memory {
+      border:1px dashed #e8c98270;
+      border-radius:16px;
+      padding:22px;
+      background:#ffffff06;
+    }
+
+    .memory small {
+      color:var(--gold);
+      font:10px Arial,sans-serif;
+      letter-spacing:.15em;
+    }
+
+    .memory h3 {
+      font-weight:400;
+      font-size:22px;
+      margin:10px 0;
+    }
+
+    .memory p {
+      font:13px/1.6 Arial,sans-serif;
+      color:var(--muted);
+    }
+
+    .reveal {
+      display:none;
+      margin-top:14px;
+      padding:13px;
+      border-radius:10px;
+      background:#0d1527;
+      color:var(--cream);
+      font:13px/1.6 Arial,sans-serif;
+    }
+
+    .reveal.show {
+      display:block;
+      animation:pop .35s ease;
+    }
+
+    @keyframes pop {
+      from { opacity:0; transform:translateY(8px); }
+      to { opacity:1; transform:none; }
+    }
+
+    .gift {
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .gift:hover {
+      transform:translateY(-4px);
+      border-color:#e8c98288;
+    }
+
+    .gift button {
+      margin-top:16px;
+      background:transparent;
+      border:1px solid #e8c98288;
+      color:var(--gold);
+      padding:9px 13px;
+      border-radius:30px;
+      cursor:pointer;
+    }
+
+    footer {
+      text-align:center;
+      padding:70px 20px 90px;
+      background:linear-gradient(transparent,#0b1120);
+    }
+
+    footer h2 { color:var(--gold); }
+
+    footer p {
+      font:13px/1.7 Arial,sans-serif;
+      color:var(--muted);
+    }
+
+    .tiny {
+      font:10px Arial,sans-serif;
+      color:#8490a8;
+      letter-spacing:.1em;
+    }
+
+    @media(max-width:700px) {
+      .grid { grid-template-columns:1fr; }
+      .memories { grid-template-columns:1fr; }
+      section { padding:68px 20px; }
+      nav { gap:0; }
+      nav a { font-size:11px; padding:9px 8px; }
+    }
   </style>
 </head>
+
 <body>
   <div class="snow" id="snow"></div>
+
   <header id="inicio">
     <div class="hero">
       <div class="eyebrow">Un pequeño regalo · Navidad 2026</div>
-      <h1>EL UNIVERSO <span>WATAJAI</span></h1>
-      <p class="lead">Un rincón para guardar conversaciones absurdas, recuerdos inesperados y cosas que merecen quedarse por aquí.</p>
+
+      <h1>UN PEQUEÑO <span>CAOS</span></h1>
+
+      <p class="lead">
+        Un rincón para guardar conversaciones absurdas,
+        recuerdos inesperados y cosas que merecen quedarse por aquí.
+      </p>
+
       <div class="orb" aria-hidden="true"></div>
-      <a class="button" href="#archivo">ABRIR EL REGALO <span>↓</span></a>
+
+      <a class="button" href="#archivo">
+        ABRIR EL REGALO <span>↓</span>
+      </a>
     </div>
   </header>
+
   <nav aria-label="Navegación">
-    <a href="#archivo">El archivo</a><a href="#recuerdos">Recuerdos</a><a href="#sorpresas">Sorpresas</a><a href="#final">Navidad</a>
+    <a href="#archivo">El archivo</a>
+    <a href="#recuerdos">Recuerdos</a>
+    <a href="#sorpresas">Sorpresas</a>
+    <a href="#final">Navidad</a>
   </nav>
+
   <main>
     <section id="archivo">
       <div class="section-tag">01 · Archivo confidencial</div>
       <h2>Un museo de tonterías.</h2>
-      <p class="intro">Hay conversaciones que no tienen ningún sentido. Y, precisamente por eso, merecen un sitio en la historia.</p>
+
+      <p class="intro">
+        Hay conversaciones que no tienen ningún sentido.
+        Y, precisamente por eso, merecen un sitio en la historia.
+      </p>
+
       <div class="grid">
-        <article class="card"><div class="emoji">🛸</div><h3>El departamento extraterrestre</h3><p>Investigaciones serias sobre alienígenas, calvas y preguntas que nadie había pedido.</p></article>
-        <article class="card"><div class="emoji">🐉</div><h3>El caso del dragón</h3><p>Pocoyó, Mario y una criatura cuya identidad sigue siendo un misterio.</p></article>
-        <article class="card"><div class="emoji">💬</div><h3>Diccionario Watajai</h3><p>Watajai. Ush. Bro. Palabras que, fuera de contexto, no ayudan absolutamente nada.</p></article>
+        <article class="card">
+          <div class="emoji">🛸</div>
+          <h3>El departamento extraterrestre</h3>
+          <p>Investigaciones serias sobre alienígenas, calvas y preguntas que nadie había pedido.</p>
+        </article>
+
+        <article class="card">
+          <div class="emoji">🐉</div>
+          <h3>El caso del dragón</h3>
+          <p>Pocoyó, Mario y una criatura cuya identidad sigue siendo un misterio.</p>
+        </article>
+
+        <article class="card">
+          <div class="emoji">💬</div>
+          <h3>El diccionario secreto</h3>
+          <p>Watajai. Ush. Bro. Palabras que, fuera de contexto, no ayudan absolutamente nada.</p>
+        </article>
       </div>
     </section>
+
     <section id="recuerdos">
       <div class="section-tag">02 · Colección de momentos</div>
       <h2>Pequeñas cosas que se quedan.</h2>
-      <p class="intro">Esta parte irá creciendo con detalles reales. De momento, dejamos preparadas algunas páginas del álbum.</p>
+
+      <p class="intro">
+        Esta parte irá creciendo con detalles reales.
+        De momento, dejamos preparadas algunas páginas del álbum.
+      </p>
+
       <div class="memories">
-        <article class="memory"><small>RECUERDO Nº 001</small><h3>Las conversaciones infinitas</h3><p>Esas veces en las que empiezas hablando de una cosa y acabas en un tema que no tiene absolutamente nada que ver.</p></article>
-        <article class="memory"><small>RECUERDO Nº 002</small><h3>El humor inexplicable</h3><p>Hay bromas que no se pueden explicar. Si hay que explicarlas, probablemente dejan de tener gracia.</p></article>
+        <article class="memory">
+          <small>RECUERDO Nº 001</small>
+          <h3>Las conversaciones infinitas</h3>
+          <p>Esas veces en las que empiezas hablando de una cosa y acabas en un tema que no tiene absolutamente nada que ver.</p>
+        </article>
+
+        <article class="memory">
+          <small>RECUERDO Nº 002</small>
+          <h3>El humor inexplicable</h3>
+          <p>Hay bromas que no se pueden explicar. Si hay que explicarlas, probablemente dejan de tener gracia.</p>
+        </article>
       </div>
     </section>
+
     <section id="sorpresas">
       <div class="section-tag">03 · Objetos desbloqueables</div>
       <h2>Abre los sobres.</h2>
-      <p class="intro">Toca cada regalo. Algunos esconden mensajes; otros todavía están esperando su contenido definitivo.</p>
+
+      <p class="intro">
+        Toca cada regalo. Algunos esconden mensajes;
+        otros todavía están esperando su contenido definitivo.
+      </p>
+
       <div class="grid">
-        <article class="card gift" onclick="reveal('r1')"><div class="emoji">🎁</div><h3>Sobre dorado</h3><p>Un mensaje secreto.</p><button type="button">Abrir sobre</button><div class="reveal" id="r1">Primer mensaje desbloqueado: que nunca falten las conversaciones que empiezan con «pregunta random».</div></article>
-        <article class="card gift" onclick="reveal('r2')"><div class="emoji">⭐</div><h3>Estrella misteriosa</h3><p>Un dato completamente inútil.</p><button type="button">Descubrir</button><div class="reveal" id="r2">Dato inútil: los dragones de este universo no necesitan lógica, solo un buen nombre.</div></article>
-        <article class="card gift" onclick="reveal('r3')"><div class="emoji">📜</div><h3>Nota doblada</h3><p>Una pequeña sorpresa navideña.</p><button type="button">Leer nota</button><div class="reveal" id="r3">Este regalo está hecho poco a poco, con recuerdos, bromas y bastante dedicación. 🎄</div></article>
+        <article class="card gift" onclick="reveal('r1')">
+          <div class="emoji">🎁</div>
+          <h3>Sobre dorado</h3>
+          <p>Un mensaje secreto.</p>
+          <button type="button">Abrir sobre</button>
+          <div class="reveal" id="r1">
+            Primer mensaje desbloqueado: que nunca falten las conversaciones que empiezan con «pregunta random».
+          </div>
+        </article>
+
+        <article class="card gift" onclick="reveal('r2')">
+          <div class="emoji">⭐</div>
+          <h3>Estrella misteriosa</h3>
+          <p>Un dato completamente inútil.</p>
+          <button type="button">Descubrir</button>
+          <div class="reveal" id="r2">
+            Dato inútil: los dragones no necesitan lógica, solo un buen nombre.
+          </div>
+        </article>
+
+        <article class="card gift" onclick="reveal('r3')">
+          <div class="emoji">📜</div>
+          <h3>Nota doblada</h3>
+          <p>Una pequeña sorpresa navideña.</p>
+          <button type="button">Leer nota</button>
+          <div class="reveal" id="r3">
+            Este regalo está hecho poco a poco, con recuerdos, bromas y bastante dedicación. 🎄
+          </div>
+        </article>
       </div>
     </section>
   </main>
+
   <footer id="final">
     <div class="eyebrow">Fin del recorrido · Inicio de las fiestas</div>
     <h2>Feliz Navidad 🎄</h2>
-    <p>Espero que esta pequeña sorpresa te saque una sonrisa.<br>Gracias por todas las tonterías que hacen que este universo exista.</p>
-    <div class="tiny">EL UNIVERSO WATAJAI · EDICIÓN 2026</div>
+
+    <p>
+      Espero que esta pequeña sorpresa te saque una sonrisa.<br>
+      Gracias por todas las tonterías que hacen que este pequeño caos exista.
+    </p>
+
+    <div class="tiny">UN PEQUEÑO CAOS · EDICIÓN 2026</div>
   </footer>
+
   <script>
-    function reveal(id){const el=document.getElementById(id);el.classList.toggle('show')}
-    const snow=document.getElementById('snow');
-    for(let i=0;i<38;i++){const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'·';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.fontSize=(8+Math.random()*13)+'px';snow.appendChild(f)}
+    function reveal(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('show');
+    }
+
+    const snow = document.getElementById('snow');
+
+    for (let i = 0; i < 38; i++) {
+      const f = document.createElement('span');
+      f.className = 'flake';
+      f.textContent = Math.random() > .5 ? '❄' : '·';
+      f.style.left = Math.random() * 100 + '%';
+      f.style.animationDuration = (7 + Math.random() * 12) + 's';
+      f.style.animationDelay = (-Math.random() * 18) + 's';
+      f.style.fontSize = (8 + Math.random() * 13) + 'px';
+      snow.appendChild(f);
+    }
   </script>
 </body>
 </html>
