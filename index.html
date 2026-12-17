@@ -1,489 +1,145 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10172b">
-<title>Un pequeño caos · Navidad 2026</title>
-<style>
-:root {
-  --night:#10172b;
-  --panel:#1b2945;
-  --gold:#e8c982;
-  --cream:#f7f1e5;
-  --muted:#bdc6d8;
-}
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
-  margin:0;
-  min-height:100vh;
-  background:var(--night);
-  color:var(--cream);
-  font-family:Georgia,serif;
-}
-body:before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.35;
-  background-image:radial-gradient(1px 1px at 10% 20%,#fff 99%,transparent),
-  radial-gradient(2px 2px at 75% 30%,#e8c982 99%,transparent);
-  background-size:190px 190px,270px 270px;
-}
-.snow {position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
-.flake {position:absolute;top:-20px;color:white;opacity:.7;animation:fall linear infinite}
-@keyframes fall {to{transform:translateY(110vh) translateX(30px);opacity:.1}}
-
-header {
-  text-align:center;
-  padding:55px 20px 25px;
-  position:relative;
-  z-index:1;
-}
-.eyebrow {
-  color:var(--gold);
-  font:10px Arial,sans-serif;
-  letter-spacing:.25em;
-  text-transform:uppercase;
-}
-h1 {
-  font-size:clamp(2.7rem,8vw,5rem);
-  margin:15px 0 8px;
-  letter-spacing:-.05em;
-}
-h1 span {color:var(--gold);font-style:italic;font-weight:400}
-.subtitle {
-  color:var(--muted);
-  font:13px/1.7 Arial,sans-serif;
-  max-width:450px;
-  margin:auto;
-}
-main {max-width:1000px;margin:auto;padding:20px}
-.status {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  color:var(--muted);
-  font:10px Arial,sans-serif;
-  letter-spacing:.12em;
-  margin:15px 0;
-}
-.progress {
-  height:4px;
-  background:#ffffff18;
-  border-radius:10px;
-  overflow:hidden;
-}
-.progress div {
-  height:100%;
-  width:0%;
-  background:var(--gold);
-  transition:width .4s;
-}
-.room {
-  position:relative;
-  min-height:550px;
-  border:1px solid #e8c98255;
-  border-radius:22px;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 0%,#314365 0%,transparent 65%),
-    linear-gradient(180deg,#263652 0%,#192641 70%,#111b30 70%,#111b30 100%);
-  box-shadow:0 20px 70px #0005;
-}
-.room:before {
-  content:"";
-  position:absolute;
-  left:0;right:0;bottom:0;
-  height:30%;
-  background:repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 85px);
-  border-top:2px solid #d5b66c55;
-}
-.window {
-  position:absolute;
-  top:35px;
-  left:50%;
-  transform:translateX(-50%);
-  width:180px;
-  height:175px;
-  border:8px solid #8e754e;
-  border-radius:90px 90px 8px 8px;
-  background:radial-gradient(circle at 60% 30%,#fff3c9,#304c75 45%,#111a30 80%);
-  box-shadow:0 0 40px #e8c98222;
-  overflow:hidden;
-}
-.window:before {
-  content:"";
-  position:absolute;
-  top:0;bottom:0;left:50%;
-  width:5px;
-  background:#8e754e;
-}
-.window:after {
-  content:"";
-  position:absolute;
-  left:0;right:0;top:52%;
-  height:5px;
-  background:#8e754e;
-}
-.window-star {
-  position:absolute;
-  color:white;
-  font-size:13px;
-  top:30px;
-  left:30px;
-}
-.lights {
-  position:absolute;
-  top:0;
-  left:0;right:0;
-  height:12px;
-  background:repeating-linear-gradient(90deg,#e8c982 0 5px,transparent 5px 35px);
-  opacity:.8;
-}
-.room-title {
-  position:absolute;
-  top:225px;
-  width:100%;
-  text-align:center;
-  color:#e8c982;
-  font:10px Arial,sans-serif;
-  letter-spacing:.25em;
-}
-.objects {
-  position:absolute;
-  inset:260px 12px 25px;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-  align-items:center;
-}
-.object {
-  min-width:0;
-  min-height:145px;
-  border:1px solid #e8c98255;
-  border-radius:15px;
-  background:linear-gradient(145deg,#293b59dd,#121e34ee);
-  color:var(--cream);
-  padding:15px 7px;
-  cursor:pointer;
-  transition:.2s;
-  font-family:Georgia,serif;
-  position:relative;
-}
-.object:hover {
-  transform:translateY(-6px);
-  border-color:var(--gold);
-  box-shadow:0 10px 30px #0005;
-}
-.object .emoji {display:block;font-size:34px;margin-bottom:12px}
-.object strong {display:block;font-size:15px;font-weight:400}
-.object small {
-  display:block;
-  color:var(--muted);
-  font:10px Arial,sans-serif;
-  margin-top:7px;
-}
-.object .dot {
-  position:absolute;
-  right:9px;
-  top:8px;
-  color:var(--gold);
-}
-.hint {
-  text-align:center;
-  color:var(--muted);
-  font:11px Arial,sans-serif;
-  margin:17px 0 35px;
-}
-.section {
-  max-width:750px;
-  margin:35px auto;
-  padding:28px;
-  border:1px solid #ffffff18;
-  border-radius:17px;
-  background:#ffffff06;
-}
-.section h2 {font-weight:400;color:var(--gold);font-size:27px}
-.section p {color:var(--muted);font:13px/1.8 Arial,sans-serif}
-footer {
-  text-align:center;
-  padding:35px 20px 65px;
-  color:var(--muted);
-  font:10px Arial,sans-serif;
-  letter-spacing:.12em;
-}
-
-/* Ventana de contenido */
-.overlay {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:20;
-  background:#070c18dd;
-  backdrop-filter:blur(8px);
-  padding:20px;
-  place-items:center;
-}
-.overlay.show {display:grid}
-.modal {
-  width:min(100%,520px);
-  max-height:85vh;
-  overflow:auto;
-  background:linear-gradient(145deg,#263754,#111b30);
-  border:1px solid #e8c98288;
-  border-radius:20px;
-  padding:28px;
-  box-shadow:0 25px 80px #0009;
-  animation:pop .25s ease;
-}
-@keyframes pop {
-  from {opacity:0;transform:translateY(12px)}
-  to {opacity:1;transform:none}
-}
-.modal-tag {
-  color:var(--gold);
-  font:10px Arial,sans-serif;
-  letter-spacing:.2em;
-}
-.modal h2 {font-size:30px;font-weight:400;margin:15px 0}
-.modal p {font:14px/1.8 Arial,sans-serif;color:var(--muted)}
-.modal-emoji {font-size:45px}
-.close {
-  background:transparent;
-  border:1px solid #e8c98288;
-  color:var(--gold);
-  border-radius:30px;
-  padding:10px 17px;
-  cursor:pointer;
-  margin-top:15px;
-}
-footer strong {color:var(--gold)}
-@media(max-width:650px) {
-  .room {min-height:690px}
-  .window {width:145px;height:145px}
-  .room-title {top:205px}
-  .objects {
-    inset:250px 12px 20px;
-    grid-template-columns:repeat(2,1fr);
-    gap:10px;
-  }
-  .object {min-height:160px}
-  .section {padding:20px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10172b">
+  <title>Un pequeño caos · Navidad 2026</title>
+  <style>
+    :root{--night:#10172b;--gold:#e8c982;--cream:#f7f1e5;--muted:#bdc6d8}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:var(--night);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.38;background-image:radial-gradient(1px 1px at 10% 20%,#fff 99%,transparent),radial-gradient(2px 2px at 75% 30%,#e8c982 99%,transparent),radial-gradient(1px 1px at 40% 75%,#fff 99%,transparent);background-size:190px 190px,270px 270px,230px 230px}
+    .snow{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+    .flake{position:absolute;top:-20px;color:#fff;opacity:.72;animation:fall linear infinite}
+    @keyframes fall{to{transform:translateY(110vh) translateX(30px);opacity:.1}}
+    header{text-align:center;padding:55px 20px 24px;position:relative;z-index:1}
+    .eyebrow,.tag{color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase}
+    h1{font-size:clamp(2.8rem,8vw,5.8rem);line-height:.95;margin:17px 0 12px;letter-spacing:-.055em;font-weight:400}
+    h1 span{display:block;color:var(--gold);font-style:italic}
+    .subtitle{color:var(--muted);font:14px/1.7 Arial,sans-serif;max-width:480px;margin:0 auto}
+    main{width:min(100% - 32px,1000px);margin:0 auto 50px;position:relative;z-index:1}
+    .status{display:flex;justify-content:space-between;gap:12px;margin:18px 2px 9px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.13em}
+    .progress{height:4px;background:#ffffff1c;border-radius:20px;overflow:hidden;margin-bottom:18px}
+    .progress div{height:100%;width:0;background:var(--gold);transition:width .35s}
+    .room{position:relative;min-height:570px;border:1px solid #e8c98266;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#405477 0%,transparent 62%),linear-gradient(180deg,#263652 0%,#1b2942 69%,#111b30 69%,#111b30 100%);box-shadow:0 20px 70px #0006}
+    .room:before{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;border-top:2px solid #d5b66c55;background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 85px)}
+    .lights{position:absolute;top:0;left:0;right:0;height:13px;background:repeating-linear-gradient(90deg,#e8c982 0 5px,transparent 5px 35px);opacity:.8}
+    .window{position:absolute;top:38px;left:50%;transform:translateX(-50%);width:180px;height:175px;border:8px solid #8e754e;border-radius:90px 90px 8px 8px;background:radial-gradient(circle at 60% 30%,#fff3c9,#304c75 45%,#111a30 80%);box-shadow:0 0 40px #e8c98233;overflow:hidden}
+    .window:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:5px;background:#8e754e}
+    .window:after{content:"";position:absolute;left:0;right:0;top:52%;height:5px;background:#8e754e}
+    .window-star{position:absolute;color:#fff;font-size:13px;top:30px;left:30px}
+    .room-title{position:absolute;top:235px;width:100%;text-align:center;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.25em}
+    .objects{position:absolute;inset:275px 18px 25px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:center}
+    .object{min-width:0;min-height:155px;border:1px solid #e8c98266;border-radius:15px;background:linear-gradient(145deg,#293b59ed,#121e34f2);color:var(--cream);padding:15px 8px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;font-family:Georgia,serif;position:relative}
+    .object:hover,.object:focus-visible{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 10px 30px #0006;outline:none}
+    .object .emoji{display:block;font-size:34px;margin-bottom:12px}
+    .object strong{display:block;font-size:15px;font-weight:400}
+    .object small{display:block;color:var(--muted);font:10px/1.4 Arial,sans-serif;margin-top:8px}
+    .object .dot{position:absolute;right:9px;top:7px;color:var(--gold)}
+    .hint{text-align:center;color:var(--muted);font:11px Arial,sans-serif;margin:17px 0 0}
+    footer{text-align:center;padding:25px 20px 65px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.12em;position:relative;z-index:1}
+    footer strong{color:var(--gold)}
+    .overlay{display:none;position:fixed;inset:0;z-index:40;background:#070c18dd;backdrop-filter:blur(8px);padding:18px;place-items:center}
+    .overlay.show{display:grid}
+    .modal{width:min(100%,520px);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#263754,#111b30);border:1px solid #e8c98299;border-radius:20px;padding:27px;box-shadow:0 25px 80px #0009;animation:pop .25s ease}
+    @keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .modal-emoji{font-size:43px}
+    .modal-tag{color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.2em;margin-top:12px}
+    .modal h2{font-size:30px;font-weight:400;margin:12px 0}
+    .modal p{font:14px/1.8 Arial,sans-serif;color:var(--muted)}
+    .close,.gift-button{background:transparent;border:1px solid #e8c98299;color:var(--gold);border-radius:30px;padding:10px 16px;cursor:pointer;margin-top:12px}
+    .gift-list{display:grid;gap:8px;margin-top:15px}
+    .gift-message{border:1px dashed #e8c98277;padding:12px;border-radius:12px;margin-top:12px;color:var(--cream);font:13px/1.6 Arial,sans-serif}
+    @media(max-width:760px){.room{min-height:690px}.window{width:150px;height:150px}.room-title{top:215px}.objects{inset:255px 12px 20px;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.object{min-height:155px}.object:last-child{grid-column:1/-1;min-height:125px}}
+    @media(max-width:380px){.object strong{font-size:13px}.object small{font-size:9px}.room{min-height:720px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
 </head>
 <body>
-
-<div class="snow" id="snow"></div>
-
-<header>
-  <div class="eyebrow">Una experiencia navideña · 2026</div>
-  <h1>UN PEQUEÑO <span>CAOS</span></h1>
-  <p class="subtitle">
-    Hay una habitación que esconde unas cuantas cosas.
-    Entra, investiga y descubre lo que hay dentro.
-  </p>
-</header>
-
-<main>
-  <div class="status">
-    <span>OBJETOS DESCUBIERTOS</span>
-    <span id="counter">0 / 5</span>
-  </div>
-  <div class="progress"><div id="progress"></div></div>
-
-  <div class="room">
-    <div class="lights"></div>
-    <div class="window">
-      <span class="window-star">✦</span>
-    </div>
-    <div class="room-title">HABITACIÓN DE LOS DESCUBRIMIENTOS</div>
-
-    <div class="objects">
-      <button class="object" onclick="openObject('mystery')">
-        <span class="dot">✦</span>
-        <span class="emoji">📌</span>
-        <strong>El tablón</strong>
-        <small>Hay algo que investigar</small>
-      </button>
-
-      <button class="object" onclick="openObject('album')">
-        <span class="dot">✦</span>
-        <span class="emoji">📷</span>
-        <strong>El álbum</strong>
-        <small>Recuerdos guardados</small>
-      </button>
-
-      <button class="object" onclick="openObject('shelf')">
-        <span class="dot">✦</span>
-        <span class="emoji">📚</span>
-        <strong>La estantería</strong>
-        <small>Historias y personajes</small>
-      </button>
-
-      <button class="object" onclick="openObject('gifts')">
-        <span class="dot">✦</span>
-        <span class="emoji">🎁</span>
-        <strong>Los regalos</strong>
-        <small>No abras todos a la vez</small>
-      </button>
-
-      <button class="object" onclick="openObject('door')">
-        <span class="dot">✦</span>
-        <span class="emoji">🚪</span>
-        <strong>La puerta</strong>
-        <small>¿Qué habrá al otro lado?</small>
-      </button>
-    </div>
-  </div>
-
-  <p class="hint">✦ Pulsa los objetos para descubrir sus secretos ✦</p>
-
-  <div class="section">
-    <div class="eyebrow">Tu misión</div>
-    <h2>Explora la habitación.</h2>
-    <p>
-      No hay un orden obligatorio. Puedes investigar los objetos,
-      volver a ellos y descubrir qué se ha preparado.
-      Algunas sorpresas todavía están esperando su momento.
-    </p>
-  </div>
-</main>
-
-<div class="overlay" id="overlay" onclick="outsideClose(event)">
-  <div class="modal">
-    <div class="modal-emoji" id="modalEmoji">🔎</div>
-    <div class="modal-tag" id="modalTag">EXPEDIENTE</div>
-    <h2 id="modalTitle">El misterio</h2>
-    <div id="modalContent"></div>
-    <button class="close" onclick="closeModal()">Volver a la habitación</button>
-  </div>
-</div>
-
-<footer>
-  UN PEQUEÑO CAOS · <strong>NAVIDAD 2026</strong>
-</footer>
-
-<script>
-const discovered = new Set();
-
-const content = {
-  mystery: {
-    emoji:"📌",
-    tag:"01 · INVESTIGACIÓN",
-    title:"El tablón de pistas",
-    text:`
-      <p>Hay conversaciones que empiezan con una pregunta normal
-      y terminan en situaciones difíciles de explicar.</p>
-      <p>Tu primera misión: descubrir cuál ha sido nuestra conversación
-      más absurda.</p>
-      <p><i>Expediente abierto. Investigación pendiente.</i></p>
-    `
-  },
-  album: {
-    emoji:"📷",
-    tag:"02 · RECUERDOS",
-    title:"El álbum",
-    text:`
-      <p>Este álbum está reservado para momentos reales:
-      fotografías, conversaciones, frases y recuerdos.</p>
-      <p>Próximamente aparecerán aquí algunas páginas especiales.</p>
-      <p><i>Espacio reservado para los recuerdos que merecen quedarse.</i></p>
-    `
-  },
-  shelf: {
-    emoji:"📚",
-    tag:"03 · ARCHIVO",
-    title:"La estantería",
-    text:`
-      <p>Aquí se reunirán los personajes, expresiones y bromas
-      que vayamos recuperando.</p>
-      <p>Hay material pendiente de investigación.
-      No se aceptan personajes inventados por el departamento.</p>
-    `
-  },
-  gifts: {
-    emoji:"🎁",
-    tag:"04 · SORPRESAS",
-    title:"Los regalos",
-    text:`
-      <p>Hay tres paquetes esperando a ser abiertos.</p>
-      <div style="display:grid;gap:10px;margin-top:18px">
-        <button class="close" onclick="gift(1)">🎀 Abrir paquete 1</button>
-        <button class="close" onclick="gift(2)">⭐ Abrir paquete 2</button>
-        <button class="close" onclick="gift(3)">📜 Abrir paquete 3</button>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <header>
+    <div class="eyebrow">Un pequeño regalo · Navidad 2026</div>
+    <h1>UN PEQUEÑO <span>CAOS</span></h1>
+    <p class="subtitle">Hay una habitación que esconde unas cuantas cosas. Entra, investiga y descubre lo que hay dentro.</p>
+  </header>
+  <main>
+    <div class="status"><span>OBJETOS DESCUBIERTOS</span><span id="counter">0 / 5</span></div>
+    <div class="progress" role="progressbar" aria-label="Objetos descubiertos" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressBar"><div id="progress"></div></div>
+    <div class="room">
+      <div class="lights"></div>
+      <div class="window"><span class="window-star">✦</span></div>
+      <div class="room-title">HABITACIÓN DE LOS DESCUBRIMIENTOS</div>
+      <div class="objects">
+        <button class="object" type="button" data-object="mystery"><span class="dot">✦</span><span class="emoji">📌</span><strong>El tablón</strong><small>Hay algo que investigar</small></button>
+        <button class="object" type="button" data-object="album"><span class="dot">✦</span><span class="emoji">📷</span><strong>El álbum</strong><small>Recuerdos guardados</small></button>
+        <button class="object" type="button" data-object="shelf"><span class="dot">✦</span><span class="emoji">📚</span><strong>La estantería</strong><small>Historias y personajes</small></button>
+        <button class="object" type="button" data-object="gifts"><span class="dot">✦</span><span class="emoji">🎁</span><strong>Los regalos</strong><small>No abras todos a la vez</small></button>
+        <button class="object" type="button" data-object="door"><span class="dot">✦</span><span class="emoji">🚪</span><strong>La puerta</strong><small>¿Qué habrá al otro lado?</small></button>
       </div>
-      <div id="giftMessage"></div>
-    `
-  },
-  door: {
-    emoji:"🚪",
-    tag:"05 · FINAL",
-    title:"La última puerta",
-    text:`
-      <p>Esta puerta lleva a la última parte de la experiencia.</p>
-      <p>Pero todavía estamos preparando lo que hay detrás.
-      Algunas cosas merecen un final especial.</p>
-      <p><i>Vuelve cuando hayas explorado todo.</i></p>
-    `
-  }
-};
+    </div>
+    <p class="hint">✦ Pulsa los objetos para descubrir sus secretos ✦</p>
+  </main>
+  <footer>UN PEQUEÑO CAOS · <strong>NAVIDAD 2026</strong></footer>
 
-function openObject(id) {
-  const item = content[id];
-  document.getElementById('modalEmoji').textContent = item.emoji;
-  document.getElementById('modalTag').textContent = item.tag;
-  document.getElementById('modalTitle').textContent = item.title;
-  document.getElementById('modalContent').innerHTML = item.text;
-  document.getElementById('overlay').classList.add('show');
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-emoji" id="modalEmoji">🔎</div>
+      <div class="modal-tag" id="modalTag">EXPEDIENTE</div>
+      <h2 id="modalTitle">El misterio</h2>
+      <div id="modalContent"></div>
+      <button class="close" id="closeModal" type="button">Volver a la habitación</button>
+    </div>
+  </div>
 
-  discovered.add(id);
-  updateProgress();
-}
-
-function gift(n) {
-  const messages = {
-    1:"🎀 Primer paquete: una sorpresa está en preparación. ¡Vuelve pronto!",
-    2:"⭐ Segundo paquete: queda oficialmente prohibido tener conversaciones aburridas.",
-    3:"📜 Tercer paquete: este regalo está hecho con tiempo, recuerdos y muchas tonterías."
-  };
-  document.getElementById('giftMessage').innerHTML =
-    '<p style="border:1px dashed #e8c98266;padding:14px;border-radius:12px">'+messages[n]+'</p>';
-}
-
-function updateProgress() {
-  const count = discovered.size;
-  document.getElementById('counter').textContent = count + ' / 5';
-  document.getElementById('progress').style.width = (count / 5 * 100) + '%';
-}
-
-function closeModal() {
-  document.getElementById('overlay').classList.remove('show');
-}
-
-function outsideClose(e) {
-  if(e.target.id === 'overlay') closeModal();
-}
-
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape') closeModal();
-});
-
-const snow = document.getElementById('snow');
-for(let i=0;i<38;i++) {
-  const f = document.createElement('span');
-  f.className = 'flake';
-  f.textContent = Math.random() > .5 ? '❄' : '·';
-  f.style.left = Math.random()*100+'%';
-  f.style.animationDuration = (7+Math.random()*12)+'s';
-  f.style.animationDelay = (-Math.random()*18)+'s';
-  f.style.fontSize = (8+Math.random()*13)+'px';
-  snow.appendChild(f);
-}
-</script>
+  <script>
+    const discovered = new Set();
+    const content = {
+      mystery:{emoji:'📌',tag:'01 · INVESTIGACIÓN',title:'El tablón de pistas',html:'<p>Hay conversaciones que empiezan con una pregunta normal y terminan en situaciones difíciles de explicar.</p><p>Tu primera misión: descubrir cuál ha sido nuestra conversación más absurda.</p><p><i>Expediente abierto. Investigación pendiente.</i></p>'},
+      album:{emoji:'📷',tag:'02 · RECUERDOS',title:'El álbum',html:'<p>Este álbum está reservado para momentos reales: fotografías, conversaciones, frases y recuerdos.</p><p>Próximamente aparecerán aquí algunas páginas especiales.</p><p><i>Espacio reservado para los recuerdos que merecen quedarse.</i></p>'},
+      shelf:{emoji:'📚',tag:'03 · ARCHIVO',title:'La estantería',html:'<p>Aquí se reunirán los personajes, expresiones y bromas que vayamos recuperando.</p><p>Hay material pendiente de investigación. No se aceptan personajes inventados por el departamento.</p>'},
+      gifts:{emoji:'🎁',tag:'04 · SORPRESAS',title:'Los regalos',html:'<p>Hay tres paquetes esperando a ser abiertos.</p><div class="gift-list"><button class="gift-button" type="button" data-gift="1">🎀 Abrir paquete 1</button><button class="gift-button" type="button" data-gift="2">⭐ Abrir paquete 2</button><button class="gift-button" type="button" data-gift="3">📜 Abrir paquete 3</button></div><div id="giftMessage" aria-live="polite"></div>'},
+      door:{emoji:'🚪',tag:'05 · FINAL',title:'La última puerta',html:'<p>Esta puerta lleva a la última parte de la experiencia.</p><p>Pero todavía estamos preparando lo que hay detrás. Algunas cosas merecen un final especial.</p><p><i>Vuelve cuando hayas explorado todo.</i></p>'}
+    };
+    const overlay=document.getElementById('overlay');
+    function openObject(id){
+      const item=content[id];
+      if(!item)return;
+      document.getElementById('modalEmoji').textContent=item.emoji;
+      document.getElementById('modalTag').textContent=item.tag;
+      document.getElementById('modalTitle').textContent=item.title;
+      document.getElementById('modalContent').innerHTML=item.html;
+      overlay.classList.add('show');
+      discovered.add(id);
+      updateProgress();
+    }
+    function updateProgress(){
+      const count=discovered.size;
+      document.getElementById('counter').textContent=count+' / 5';
+      document.getElementById('progress').style.width=(count/5*100)+'%';
+      document.getElementById('progressBar').setAttribute('aria-valuenow',String(count));
+    }
+    function closeModal(){overlay.classList.remove('show')}
+    const giftMessages={1:'🎀 Primer paquete: una sorpresa está en preparación. ¡Vuelve pronto!',2:'⭐ Segundo paquete: queda oficialmente prohibido tener conversaciones aburridas.',3:'📜 Tercer paquete: este regalo está hecho con tiempo, recuerdos y muchas tonterías.'};
+    document.addEventListener('click',event=>{
+      const object=event.target.closest('[data-object]');
+      if(object){openObject(object.dataset.object);return;}
+      const gift=event.target.closest('[data-gift]');
+      if(gift){document.getElementById('giftMessage').innerHTML='<p class="gift-message"></p>';document.querySelector('#giftMessage p').textContent=giftMessages[gift.dataset.gift];return;}
+      if(event.target.id==='closeModal'||event.target===overlay)closeModal();
+    });
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeModal()});
+    const snow=document.getElementById('snow');
+    for(let i=0;i<38;i++){
+      const flake=document.createElement('span');
+      flake.className='flake';flake.textContent=Math.random()>.5?'❄':'·';
+      flake.style.left=Math.random()*100+'%';
+      flake.style.animationDuration=(7+Math.random()*12)+'s';
+      flake.style.animationDelay=(-Math.random()*18)+'s';
+      flake.style.fontSize=(8+Math.random()*13)+'px';
+      snow.appendChild(flake);
+    }
+  </script>
 </body>
 </html>
