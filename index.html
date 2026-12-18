@@ -38,6 +38,43 @@
     .object strong{display:block;font-size:15px;font-weight:400}
     .object small{display:block;color:var(--muted);font:10px/1.4 Arial,sans-serif;margin-top:8px}
     .object .dot{position:absolute;right:9px;top:7px;color:var(--gold)}
+    .gift-chest-card{overflow:hidden}
+    .gift-chest-card:before{content:"";position:absolute;inset:8px;border-radius:12px;border:1px solid #00829855;background:radial-gradient(circle at 50% 72%,#00829855,transparent 52%);opacity:.78}
+    .gift-chest-card .gift-chest{position:relative;z-index:1;display:block;width:78px;height:62px;margin:-2px auto 7px;filter:drop-shadow(0 8px 10px #0008)}
+    .gift-chest-card .emoji{display:none}
+    .gift-chest-card .chest-lid,.gift-chest-card .chest-base{position:absolute;left:7px;width:64px;border:2px solid #d7b458;background:#008298;box-shadow:inset 0 0 14px #5bd3df55,0 0 14px #00829866}
+    .gift-chest-card .chest-lid{height:24px;top:3px;border-radius:10px 10px 4px 4px;transform-origin:left bottom;animation:chestIdle 2.8s ease-in-out infinite}
+    .gift-chest-card .chest-base{height:31px;bottom:2px;border-radius:3px 3px 9px 9px}
+    .gift-chest-card .chest-ribbon-v{position:absolute;z-index:3;width:10px;height:52px;left:34px;top:6px;background:linear-gradient(90deg,#a77a22,#f5df8c,#c99b32);border-radius:3px}
+    .gift-chest-card .chest-ribbon-h{position:absolute;z-index:4;width:68px;height:9px;left:5px;top:27px;background:linear-gradient(#f7e7a4,#bc8d29);border:1px solid #f6df94;border-radius:4px}
+    .gift-chest-card .mini-bow{position:absolute;z-index:5;width:28px;height:16px;left:25px;top:-7px}
+    .gift-chest-card .mini-bow:before,.gift-chest-card .mini-bow:after{content:"";position:absolute;top:3px;width:14px;height:10px;border:3px solid #e8c982;border-radius:80% 20% 80% 20%;background:#c89a35}
+    .gift-chest-card .mini-bow:before{left:-7px;transform:rotate(20deg)}
+    .gift-chest-card .mini-bow:after{right:-7px;transform:scaleX(-1) rotate(20deg)}
+    .gift-chest-card .chest-spark{position:absolute;z-index:6;color:#fff1a8;font-size:11px;animation:sparkle 1.8s ease-in-out infinite}
+    .gift-chest-card .chest-spark.one{left:2px;top:8px}.gift-chest-card .chest-spark.two{right:-2px;top:25px;animation-delay:.7s}
+    @keyframes chestIdle{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
+    @keyframes sparkle{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(20deg)}}
+    .magic-chest-wrap{position:relative;min-height:220px;display:grid;place-items:center;margin:8px -8px 12px;overflow:hidden;border-radius:15px;background:radial-gradient(circle at 50% 68%,#00829866,transparent 38%),linear-gradient(160deg,#101a2c88,#1d355088)}
+    .magic-chest-wrap:before,.magic-chest-wrap:after{content:"✦";position:absolute;color:#fff4b5;text-shadow:0 0 12px #fff;animation:sparkle 2s ease-in-out infinite}
+    .magic-chest-wrap:before{top:32px;left:17%}.magic-chest-wrap:after{top:58px;right:16%;animation-delay:.8s}
+    .magic-chest{position:relative;width:170px;height:145px;margin-top:12px;filter:drop-shadow(0 16px 20px #0009)}
+    .magic-chest .chest-lid{position:absolute;z-index:4;left:15px;top:26px;width:140px;height:43px;border:3px solid #d7b458;border-radius:34px 34px 7px 7px;background:linear-gradient(135deg,#12a2b3,#008298 58%,#006b7b);box-shadow:inset 0 0 22px #82e2e866,0 0 22px #00829899;transform-origin:left bottom;animation:lidOpen .9s cubic-bezier(.2,.8,.2,1) both}
+    .magic-chest .chest-base{position:absolute;z-index:3;left:15px;bottom:18px;width:140px;height:76px;border:3px solid #d7b458;border-radius:5px 5px 18px 18px;background:linear-gradient(135deg,#169aad,#008298 58%,#006b7b);box-shadow:inset 0 0 25px #72dbe255,0 0 24px #00829888}
+    .magic-chest .chest-ribbon-v{position:absolute;z-index:6;left:80px;bottom:21px;width:16px;height:105px;background:linear-gradient(90deg,#a77a22,#f5df8c,#c99b32);border-radius:4px}
+    .magic-chest .chest-ribbon-h{position:absolute;z-index:7;left:12px;top:92px;width:146px;height:16px;background:linear-gradient(#f7e7a4,#bc8d29);border:2px solid #f6df94;border-radius:5px}
+    .magic-chest .chest-lock{position:absolute;z-index:8;left:75px;top:86px;width:20px;height:19px;border:2px solid #f7e7a4;border-radius:4px;background:#c99b32;box-shadow:0 0 10px #f7e7a4}
+    .magic-chest .magic-bow{position:absolute;z-index:9;left:71px;top:8px;width:32px;height:22px}
+    .magic-chest .magic-bow:before,.magic-chest .magic-bow:after{content:"";position:absolute;width:20px;height:15px;top:4px;border:4px solid #e8c982;border-radius:80% 20% 80% 20%;background:#c89a35}
+    .magic-chest .magic-bow:before{left:-17px;transform:rotate(22deg)}.magic-chest .magic-bow:after{right:-17px;transform:scaleX(-1) rotate(22deg)}
+    .magic-chest .chest-surprise{position:absolute;z-index:5;left:76px;top:65px;font-size:48px;line-height:1;filter:drop-shadow(0 0 14px #fff6);animation:surpriseRise 1s .45s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes lidOpen{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-52px) translateX(-8px) rotate(-58deg)}}
+    @keyframes surpriseRise{0%{opacity:0;transform:translateY(38px) scale(.5)}100%{opacity:1;transform:translateY(-23px) scale(1)}}
+    .chest-greeting{margin:4px 0 10px;text-align:center;font-size:22px;line-height:1.25}
+    .chest-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+    .chest-slot{min-height:66px;border:1px dashed #d7b45888;border-radius:10px;display:grid;place-items:center;text-align:center;padding:7px;color:var(--muted);font:10px/1.35 Arial,sans-serif;background:#ffffff08}
+    .chest-slot.initial{border-style:solid;border-color:#d7b458;background:linear-gradient(145deg,#00829833,#ffffff08);color:var(--cream)}
+    .chest-slot span{display:block;font-size:23px;margin-bottom:3px}
     .hint{text-align:center;color:var(--muted);font:11px Arial,sans-serif;margin:17px 0 0}
     footer{text-align:center;padding:25px 20px 65px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.12em;position:relative;z-index:1}
     footer strong{color:var(--gold)}
@@ -75,7 +112,7 @@
         <button class="object" type="button" data-object="mystery"><span class="dot">✦</span><span class="emoji">📌</span><strong>El tablón</strong><small>Hay algo que investigar</small></button>
         <button class="object" type="button" data-object="album"><span class="dot">✦</span><span class="emoji">📷</span><strong>El álbum</strong><small>Recuerdos guardados</small></button>
         <button class="object" type="button" data-object="shelf"><span class="dot">✦</span><span class="emoji">📚</span><strong>La estantería</strong><small>Historias y personajes</small></button>
-        <button class="object" type="button" data-object="gifts"><span class="dot">✦</span><span class="emoji">🎁</span><strong>Los regalos</strong><small>No abras todos a la vez</small></button>
+        <button class="object gift-chest-card" type="button" data-object="gifts" aria-label="Abrir el cofre navideño"><span class="dot">✦</span><span class="gift-chest" aria-hidden="true"><span class="chest-lid"></span><span class="chest-base"></span><span class="chest-ribbon-v"></span><span class="chest-ribbon-h"></span><span class="mini-bow"></span><span class="chest-spark one">✦</span><span class="chest-spark two">✦</span></span><strong>El cofre mágico</strong><small>Pulsa para descubrirlo</small></button>
         <button class="object" type="button" data-object="door"><span class="dot">✦</span><span class="emoji">🚪</span><strong>La puerta</strong><small>¿Qué habrá al otro lado?</small></button>
       </div>
     </div>
@@ -99,7 +136,7 @@
       mystery:{emoji:'📌',tag:'01 · INVESTIGACIÓN',title:'El tablón de pistas',html:'<p>Hay conversaciones que empiezan con una pregunta normal y terminan en situaciones difíciles de explicar.</p><p>Tu primera misión: descubrir cuál ha sido nuestra conversación más absurda.</p><p><i>Expediente abierto. Investigación pendiente.</i></p>'},
       album:{emoji:'📷',tag:'02 · RECUERDOS',title:'El álbum',html:'<p>Este álbum está reservado para momentos reales: fotografías, conversaciones, frases y recuerdos.</p><p>Próximamente aparecerán aquí algunas páginas especiales.</p><p><i>Espacio reservado para los recuerdos que merecen quedarse.</i></p>'},
       shelf:{emoji:'📚',tag:'03 · ARCHIVO',title:'La estantería',html:'<p>Aquí se reunirán los personajes, expresiones y bromas que vayamos recuperando.</p><p>Hay material pendiente de investigación. No se aceptan personajes inventados por el departamento.</p>'},
-      gifts:{emoji:'🎁',tag:'04 · SORPRESAS',title:'Los regalos',html:'<p>Hay tres paquetes esperando a ser abiertos.</p><div class="gift-list"><button class="gift-button" type="button" data-gift="1">🎀 Abrir paquete 1</button><button class="gift-button" type="button" data-gift="2">⭐ Abrir paquete 2</button><button class="gift-button" type="button" data-gift="3">📜 Abrir paquete 3</button></div><div id="giftMessage" aria-live="polite"></div>'},
+      gifts:{emoji:'🎁',tag:'04 · COFRE NAVIDEÑO',title:'Un pequeño regalo',html:'<div class="magic-chest-wrap" aria-hidden="true"><div class="magic-chest"><span class="chest-lid"></span><span class="chest-base"></span><span class="chest-ribbon-v"></span><span class="chest-ribbon-h"></span><span class="chest-lock"></span><span class="magic-bow"></span><span class="chest-surprise">⭐</span></div></div><h3 class="chest-greeting">¡Felices fiestas y feliz Navidad!</h3><p>Que esta Navidad llegue llena de ilusión, calma y momentos especiales.</p><div class="chest-slots" aria-label="Interior del cofre"><div class="chest-slot initial"><div><span>⭐</span>Sorpresa inicial</div></div><div class="chest-slot"><div><span>◆</span>Espacio preparado</div></div><div class="chest-slot"><div><span>◇</span>Espacio preparado</div></div></div><div class="gift-list"><button class="gift-button" type="button" data-gift="1">🎀 Abrir paquete 1</button><button class="gift-button" type="button" data-gift="2">⭐ Abrir paquete 2</button><button class="gift-button" type="button" data-gift="3">📜 Abrir paquete 3</button></div><div id="giftMessage" aria-live="polite"></div>'},
       door:{emoji:'🚪',tag:'05 · FINAL',title:'La última puerta',html:'<p>Esta puerta lleva a la última parte de la experiencia.</p><p>Pero todavía estamos preparando lo que hay detrás. Algunas cosas merecen un final especial.</p><p><i>Vuelve cuando hayas explorado todo.</i></p>'}
     };
     const overlay=document.getElementById('overlay');
